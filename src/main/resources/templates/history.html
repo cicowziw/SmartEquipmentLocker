@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Penggunaan - Smart Equipment Locker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/smart-locker.css">
+</head>
+<body class="desktop-body">
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-box-archive"></i>
+            </div>
+            <div>
+                <h2>Smart Locker</h2>
+                <span>Multimedia Campus</span>
+            </div>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/dashboard"><i class="fa-solid fa-house"></i> Beranda</a>
+            </li>
+            <li>
+                <a href="/equipment"><i class="fa-solid fa-briefcase"></i> Daftar Peralatan</a>
+            </li>
+            <li>
+                <a href="/booking"><i class="fa-solid fa-file-circle-plus"></i> Ajukan Peminjaman</a>
+            </li>
+            <li>
+                <a href="/my-rentals"><i class="fa-solid fa-clipboard-list"></i> Peminjaman Saya</a>
+            </li>
+            <li class="active">
+                <a href="/history"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Alat</a>
+            </li>
+            <li class="sidebar-logout-link">
+                <a href="/"><i class="fa-solid fa-right-from-bracket"></i> Keluar / Login</a>
+            </li>
+        </ul>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="page-top-bar">
+            <div>
+                <h2>Riwayat Penggunaan Alat</h2>
+                <p class="subtitle-muted">Catatan lengkap aktivitas peminjaman dan pengembalian peralatan loker</p>
+            </div>
+        </header>
+
+        <section class="history-table-card">
+
+            <div class="empty-state-box" th:if="${#lists.isEmpty(daftarRiwayat)}">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <h4>Belum Ada Riwayat Penggunaan</h4>
+                <p>Riwayat peminjaman kamera atau mikrofon akan muncul di sini setelah transaksi tercatat.</p>
+            </div>
+
+            <table class="history-table" th:if="${!#lists.isEmpty(daftarRiwayat)}">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Peralatan</th>
+                    <th>Locker</th>
+                    <th>Keperluan</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="item : ${daftarRiwayat}">
+                    <td th:text="'#' + ${item.id}">#1</td>
+                    <td>
+                        <strong th:text="${item.equipment != null ? item.equipment.namaAlat : 'Peralatan'}">
+                            Camera Canon EOS R50
+                        </strong>
+                    </td>
+                    <td>
+                                <span class="locker-tag"
+                                      th:text="${item.equipment != null ? 'Locker 0' + item.equipment.lockerNumber : '-'}">
+                                    Locker 01
+                                </span>
+                    </td>
+                    <td th:text="${item.keperluan}">Praktikum Multimedia</td>
+                    <td>
+                                <span class="status-pill"
+                                      th:classappend="${item.status == 'RETURNED'} ? 'pill-returned' : (${item.status == 'APPROVED'} ? 'pill-available' : (${item.status == 'DENIED'} ? 'pill-borrowed' : 'pill-pending'))"
+                                      th:text="${item.status}">
+                                    RETURNED
+                                </span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="/smart-locker.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Mahasiswa - Smart Equipment Locker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/smart-locker.css">
+</head>
+
+<body class="desktop-body">
+
+<div class="app-layout">
+
+    <!-- Sidebar navigasi mahasiswa dengan tombol keluar/login -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-box-archive"></i>
+            </div>
+            <div>
+                <h2>Smart Locker</h2>
+                <span>Multimedia Campus</span>
+            </div>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li class="active">
+                <a href="/dashboard"><i class="fa-solid fa-house"></i> Beranda</a>
+            </li>
+            <li>
+                <a href="/equipment"><i class="fa-solid fa-briefcase"></i> Daftar Peralatan</a>
+            </li>
+            <li>
+                <a href="/booking"><i class="fa-solid fa-file-circle-plus"></i> Ajukan Peminjaman</a>
+            </li>
+            <li>
+                <a href="/my-rentals"><i class="fa-solid fa-clipboard-list"></i> Peminjaman Saya</a>
+            </li>
+            <li>
+                <a href="/history"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Alat</a>
+            </li>
+            <li class="sidebar-logout-link">
+                <a href="/"><i class="fa-solid fa-right-from-bracket"></i> Keluar / Login</a>
+            </li>
+        </ul>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="top-header">
+            <div class="profile-greeting">
+                <div class="avatar-circle">
+                    <i class="fa-regular fa-user"></i>
+                </div>
+                <div>
+                    <h3>Halo, <span th:text="${namaUser}">Mahasiswa 1</span></h3>
+                    <span class="role-label">Mahasiswa</span>
+                </div>
+            </div>
+
+            <button type="button" class="notif-btn" title="Notifikasi">
+                <i class="fa-solid fa-bell"></i>
+            </button>
+        </header>
+
+        <section class="hero-status-card">
+            <div class="hero-left">
+                <div class="hero-icon">
+                    <i class="fa-solid fa-shuffle"></i>
+                </div>
+                <div>
+                    <p class="hero-subtitle">Peminjaman Aktif</p>
+                    <h1 class="hero-number" th:text="${jumlahAktif}">0</h1>
+                    <p class="hero-desc">alat sedang dipinjam</p>
+                </div>
+            </div>
+            <a href="/my-rentals" class="hero-arrow" title="Lihat peminjaman saya">
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+        </section>
+
+        <section class="quick-menu-grid">
+
+            <a href="/equipment" class="menu-card">
+                <div class="menu-card-left">
+                    <div class="menu-icon blue-soft">
+                        <i class="fa-solid fa-gear"></i>
+                    </div>
+                    <div>
+                        <h4>Daftar Peralatan</h4>
+                        <p>Lihat semua peralatan yang tersedia (Locker 01 & 02)</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right arrow-muted"></i>
+            </a>
+
+            <a href="/my-rentals" class="menu-card">
+                <div class="menu-card-left">
+                    <div class="menu-icon cyan-soft">
+                        <i class="fa-regular fa-square-check"></i>
+                    </div>
+                    <div>
+                        <h4>Peminjaman Saya</h4>
+                        <p>Cek status ACC admin dan peminjaman aktif</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right arrow-muted"></i>
+            </a>
+
+            <a href="/booking" class="menu-card">
+                <div class="menu-card-left">
+                    <div class="menu-icon teal-soft">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <div>
+                        <h4>Ajukan Peminjaman</h4>
+                        <p>Booking kamera atau mikrofon secara digital</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right arrow-muted"></i>
+            </a>
+
+            <a href="/history" class="menu-card">
+                <div class="menu-card-left">
+                    <div class="menu-icon sky-soft">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+                    <div>
+                        <h4>Riwayat Penggunaan</h4>
+                        <p>Lihat catatan waktu pengambilan & pengembalian alat</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right arrow-muted"></i>
+            </a>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="/smart-locker.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Equipment Locker - Mahasiswa</title>
+</head>
+<body>
+
+<!-- navigasi ke halaman admin -->
+<h1>Form Peminjaman Alat (Mahasiswa)</h1>
+<p><a href="/admin">Pindah ke Halaman Admin &rarr;</a></p>
+<hr>
+
+<!-- form pengajuan peminjaman alat -->
+<h2>Ajukan Peminjaman</h2>
+<form action="/pinjam" method="post">
+    <!-- pilihan ganti akun mahasiswa -->
+    <label>Pilih Mahasiswa (Akun Peminjam):</label><br>
+    <select name="userId" required>
+        <option th:each="u : ${daftarUser}"
+                th:if="${u.role == 'MAHASISWA'}"
+                th:value="${u.id}"
+                th:text="${u.nama} + ' (' + ${u.email} + ')'">
+        </option>
+    </select>
+    <br><br>
+
+    <!-- pilihan alat dan nomor loker -->
+    <label>Pilih Alat:</label><br>
+    <select name="equipmentId" required>
+        <option th:each="alat : ${daftarAlat}"
+                th:value="${alat.id}"
+                th:text="${alat.namaAlat} + ' - Locker 0' + ${alat.lockerNumber} + ' (' + ${alat.status} + ')'">
+        </option>
+    </select>
+    <br><br>
+
+    <!-- input keperluan peminjaman -->
+    <label>Keperluan:</label><br>
+    <input type="text" name="keperluan" placeholder="Contoh: Praktikum Multimedia" required>
+    <br><br>
+
+    <button type="submit">Ajukan Peminjaman</button>
+</form>
+
+<hr>
+
+<!-- tabel riwayat pengajuan peminjaman -->
+<h2>Riwayat Pengajuan</h2>
+<table border="1" cellpadding="8">
+    <tr>
+        <th>ID</th>
+        <th>Nama Peminjam</th>
+        <th>Alat</th>
+        <th>Keperluan</th>
+        <th>Status</th>
+    </tr>
+    <tr th:each="p : ${daftarPinjam}">
+        <td th:text="${p.id}">1</td>
+        <td><b th:text="${p.user.nama}">Mahasiswa</b></td>
+        <td th:text="${p.equipment.namaAlat}">Alat</td>
+        <td th:text="${p.keperluan}">Keperluan</td>
+        <td><b th:text="${p.status}">PENDING</b></td>
+    </tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajukan Peminjaman - Smart Equipment Locker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/smart-locker.css">
+</head>
+<body class="desktop-body">
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-box-archive"></i>
+            </div>
+            <div>
+                <h2>Smart Locker</h2>
+                <span>Multimedia Campus</span>
+            </div>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/dashboard"><i class="fa-solid fa-house"></i> Beranda</a>
+            </li>
+            <li>
+                <a href="/equipment"><i class="fa-solid fa-briefcase"></i> Daftar Peralatan</a>
+            </li>
+            <li class="active">
+                <a href="/booking"><i class="fa-solid fa-file-circle-plus"></i> Ajukan Peminjaman</a>
+            </li>
+            <li>
+                <a href="/my-rentals"><i class="fa-solid fa-clipboard-list"></i> Peminjaman Saya</a>
+            </li>
+            <li>
+                <a href="/history"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Alat</a>
+            </li>
+            <li class="sidebar-logout-link">
+                <a href="/"><i class="fa-solid fa-right-from-bracket"></i> Keluar / Login</a>
+            </li>
+        </ul>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="page-top-bar">
+            <div>
+                <h2>Formulir Ajukan Peminjaman</h2>
+                <p class="subtitle-muted">Pilih peralatan dan isi keperluan peminjaman sebelum mengambil alat di loker</p>
+            </div>
+        </header>
+
+        <section class="booking-form-card">
+            <form action="/booking" method="post" id="bookingForm">
+
+                <div class="form-field-group">
+                    <label for="equipmentId"><i class="fa-solid fa-camera"></i> Pilih Peralatan</label>
+                    <select name="equipmentId" id="equipmentId" class="form-input" required>
+                        <option value="" disabled th:selected="${selectedEquipmentId == null}">-- Pilih Peralatan Tersedia --</option>
+                        <option th:each="alat : ${daftarAlat}"
+                                th:value="${alat.id}"
+                                th:selected="${selectedEquipmentId != null and selectedEquipmentId == alat.id}"
+                                th:disabled="${alat.status != 'TERSEDIA'}"
+                                th:text="${alat.namaAlat} + ' (Locker 0' + ${alat.lockerNumber} + ') - ' + ${alat.status}">
+                            Camera Canon EOS R50 (Locker 01) - TERSEDIA
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-field-group">
+                    <label for="keperluan"><i class="fa-solid fa-pen-to-square"></i> Keperluan / Alasan Peminjaman</label>
+                    <textarea id="keperluan" name="keperluan" rows="4" class="form-input"
+                              placeholder="Contoh: Praktikum Fotografi & Video Multimedia Kampus" required></textarea>
+                </div>
+
+                <div class="form-submit-row">
+                    <a href="/equipment" class="btn-outline-detail">Batal</a>
+                    <button type="submit" class="btn-submit-booking">
+                        <i class="fa-solid fa-paper-plane"></i> Kirim Permohonan Booking
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+    </main>
+</div>
+
+<script src="/smart-locker.js"></script>
+</body>
+</html>

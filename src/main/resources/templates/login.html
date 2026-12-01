@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Smart Equipment Locker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/smart-locker.css">
+</head>
+
+<body class="desktop-body login-page-body">
+
+<div class="login-container">
+
+    <div class="login-card">
+        <div class="login-header">
+            <div class="brand-icon login-brand-icon">
+                <i class="fa-solid fa-box-archive"></i>
+            </div>
+            <h2>Smart Equipment Locker</h2>
+            <p>Masuk menggunakan email kampus yang terdaftar</p>
+        </div>
+
+        <div class="login-alert" th:if="${errorPesan != null}" th:text="${errorPesan}">
+            Email atau password tidak sesuai.
+        </div>
+
+        <!-- Form login menggunakan email dan password -->
+        <form action="/login" method="post" class="login-form">
+
+            <div class="form-field-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" class="form-input"
+                       placeholder="contoh: user_1@kampus.ac.id" required>
+            </div>
+
+            <div class="form-field-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" class="form-input"
+                       placeholder="Masukkan password" required>
+            </div>
+
+            <button type="submit" class="btn-login-submit">
+                <i class="fa-solid fa-right-to-bracket"></i> Masuk ke Sistem
+            </button>
+
+        </form>
+    </div>
+
+</div>
+
+<script src="/smart-locker.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Smart Equipment Locker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/smart-locker.css">
+</head>
+
+<body class="desktop-body">
+
+<div class="app-layout">
+
+    <!-- Sidebar navigasi admin sebelah kiri -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div>
+                <h2>Smart Locker</h2>
+                <span>Panel Admin</span>
+            </div>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li class="active">
+                <a href="/admin"><i class="fa-solid fa-gauge-high"></i> Dashboard Admin</a>
+            </li>
+            <li>
+                <a href="#locker-control"><i class="fa-solid fa-lock-open"></i> Kontrol Locker</a>
+            </li>
+            <li>
+                <a href="#rental-queue"><i class="fa-solid fa-list-check"></i> Kelola Peminjaman</a>
+            </li>
+            <li>
+                <a href="/dashboard"><i class="fa-solid fa-arrow-up-right-from-square"></i> Lihat Sisi Mahasiswa</a>
+            </li>
+            <li class="sidebar-logout-link">
+                <a href="/"><i class="fa-solid fa-right-from-bracket"></i> Keluar / Login</a>
+            </li>
+        </ul>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="page-top-bar">
+            <div>
+                <h2>Dashboard Admin & Kontrol Locker</h2>
+                <p class="subtitle-muted">Pantau status Locker 01 & 02, proses ACC peminjaman, dan buka kunci jarak jauh</p>
+            </div>
+
+            <div class="queue-status-pill" th:text="'Antrean ESP32: ' + ${statusAntrean}">
+                Antrean ESP32: NONE
+            </div>
+        </header>
+
+        <section id="locker-control" class="admin-locker-grid">
+
+            <div class="admin-locker-card">
+                <div class="locker-card-header">
+                    <div>
+                        <span class="locker-tag">Locker 01</span>
+                        <h3>Camera Canon EOS R50</h3>
+                    </div>
+                    <i class="fa-solid fa-camera locker-icon-lg"></i>
+                </div>
+
+                <div class="locker-borrower-box">
+                    <small>Peminjam Aktif Saat Ini:</small>
+                    <strong th:text="${peminjamLocker1}">-</strong>
+                </div>
+
+                <form action="/admin/unlock/1" method="post" class="unlock-form">
+                    <button type="submit" class="btn-unlock-locker">
+                        <i class="fa-solid fa-lock-open"></i> Remote Unlock Locker 01
+                    </button>
+                </form>
+            </div>
+
+            <div class="admin-locker-card">
+                <div class="locker-card-header">
+                    <div>
+                        <span class="locker-tag">Locker 02</span>
+                        <h3>Microphone Rode</h3>
+                    </div>
+                    <i class="fa-solid fa-microphone-lines locker-icon-lg"></i>
+                </div>
+
+                <div class="locker-borrower-box">
+                    <small>Peminjam Aktif Saat Ini:</small>
+                    <strong th:text="${peminjamLocker2}">-</strong>
+                </div>
+
+                <form action="/admin/unlock/2" method="post" class="unlock-form">
+                    <button type="submit" class="btn-unlock-locker">
+                        <i class="fa-solid fa-lock-open"></i> Remote Unlock Locker 02
+                    </button>
+                </form>
+            </div>
+
+        </section>
+
+        <section id="rental-queue" class="history-table-card admin-table-section">
+            <div class="section-heading-row">
+                <h3>Daftar Pengajuan & Peminjaman</h3>
+            </div>
+
+            <div class="empty-state-box" th:if="${#lists.isEmpty(daftarPinjam)}">
+                <i class="fa-regular fa-clipboard"></i>
+                <h4>Belum Ada Data Peminjaman</h4>
+                <p>Pengajuan dari mahasiswa akan muncul di tabel ini untuk diproses.</p>
+            </div>
+
+            <table class="history-table" th:if="${!#lists.isEmpty(daftarPinjam)}">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Peralatan</th>
+                    <th>Locker</th>
+                    <th>Keperluan</th>
+                    <th>Status</th>
+                    <th>Aksi Admin</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="pinjam : ${daftarPinjam}">
+                    <td th:text="'#' + ${pinjam.id}">#1</td>
+                    <td>
+                        <strong th:text="${pinjam.equipment != null ? pinjam.equipment.namaAlat : 'Peralatan'}">
+                            Camera Canon EOS R50
+                        </strong>
+                    </td>
+                    <td>
+                                <span class="locker-tag"
+                                      th:text="${pinjam.equipment != null ? 'Locker 0' + pinjam.equipment.lockerNumber : '-'}">
+                                    Locker 01
+                                </span>
+                    </td>
+                    <td th:text="${pinjam.keperluan}">Praktikum</td>
+                    <td>
+                                <span class="status-pill"
+                                      th:classappend="${pinjam.status == 'APPROVED'} ? 'pill-available' : (${pinjam.status == 'DENIED'} ? 'pill-borrowed' : (${pinjam.status == 'RETURNED'} ? 'pill-returned' : 'pill-pending'))"
+                                      th:text="${pinjam.status}">
+                                    PENDING
+                                </span>
+                    </td>
+                    <td>
+                        <div class="admin-action-group" th:if="${pinjam.status == 'PENDING'}">
+                            <form th:action="@{/admin/acc/{id}(id=${pinjam.id})}" method="post">
+                                <button type="submit" class="btn-acc">ACC</button>
+                            </form>
+                            <form th:action="@{/admin/tolak/{id}(id=${pinjam.id})}" method="post">
+                                <button type="submit" class="btn-tolak">Tolak</button>
+                            </form>
+                        </div>
+
+                        <div class="admin-action-group" th:if="${pinjam.status == 'APPROVED'}">
+                            <form th:action="@{/admin/return/{id}(id=${pinjam.id})}" method="post">
+                                <button type="submit" class="btn-kembali">Kembalikan</button>
+                            </form>
+                        </div>
+
+                        <span class="text-unavailable" th:if="${pinjam.status == 'RETURNED' or pinjam.status == 'DENIED'}">
+                                    Selesai
+                                </span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+</div>
+
+<script src="/smart-locker.js"></script>
+</body>
+</html>

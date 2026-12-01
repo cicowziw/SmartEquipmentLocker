@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peminjaman Saya - Smart Equipment Locker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/smart-locker.css">
+</head>
+<body class="desktop-body">
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-box-archive"></i>
+            </div>
+            <div>
+                <h2>Smart Locker</h2>
+                <span>Multimedia Campus</span>
+            </div>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/dashboard"><i class="fa-solid fa-house"></i> Beranda</a>
+            </li>
+            <li>
+                <a href="/equipment"><i class="fa-solid fa-briefcase"></i> Daftar Peralatan</a>
+            </li>
+            <li>
+                <a href="/booking"><i class="fa-solid fa-file-circle-plus"></i> Ajukan Peminjaman</a>
+            </li>
+            <li class="active">
+                <a href="/my-rentals"><i class="fa-solid fa-clipboard-list"></i> Peminjaman Saya</a>
+            </li>
+            <li>
+                <a href="/history"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Alat</a>
+            </li>
+            <li class="sidebar-logout-link">
+                <a href="/"><i class="fa-solid fa-right-from-bracket"></i> Keluar / Login</a>
+            </li>
+        </ul>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="page-top-bar">
+            <div>
+                <h2>Peminjaman Saya</h2>
+                <p class="subtitle-muted">Pantau status persetujuan admin dan jadwal pengambilan peralatan di loker</p>
+            </div>
+
+            <a href="/booking" class="btn-submit-booking">
+                <i class="fa-solid fa-plus"></i> Pinjam Alat Baru
+            </a>
+        </header>
+
+        <div class="filter-tabs">
+            <button type="button" class="filter-tab active" data-filter="ALL">Semua</button>
+            <button type="button" class="filter-tab" data-filter="PENDING">Menunggu ACC</button>
+            <button type="button" class="filter-tab" data-filter="APPROVED">Disetujui (Aktif)</button>
+            <button type="button" class="filter-tab" data-filter="RETURNED">Selesai</button>
+        </div>
+
+        <section class="rental-list-stack">
+
+            <div class="empty-state-box" th:if="${#lists.isEmpty(daftarPinjam)}">
+                <i class="fa-regular fa-folder-open"></i>
+                <h4>Belum Ada Pengajuan Peminjaman</h4>
+                <p>Silakan ajukan peminjaman kamera atau mikrofon melalui menu Ajukan Peminjaman.</p>
+            </div>
+
+            <div class="rental-item-card"
+                 th:each="pinjam : ${daftarPinjam}"
+                 th:attr="data-status=${pinjam.status}">
+
+                <div class="rental-item-left">
+                    <div class="equip-thumb">
+                        <i th:if="${pinjam.equipment != null and pinjam.equipment.kategori == 'Camera'}" class="fa-solid fa-camera"></i>
+                        <i th:if="${pinjam.equipment == null or pinjam.equipment.kategori != 'Camera'}" class="fa-solid fa-microphone-lines"></i>
+                    </div>
+
+                    <div>
+                            <span class="locker-tag"
+                                  th:text="${pinjam.equipment != null ? 'Locker 0' + pinjam.equipment.lockerNumber : 'Locker'}">
+                                Locker 01
+                            </span>
+                        <h4 class="rental-equip-name"
+                            th:text="${pinjam.equipment != null ? pinjam.equipment.namaAlat : 'Peralatan'}">
+                            Camera Canon EOS R50
+                        </h4>
+                        <p class="rental-purpose" th:text="'Keperluan: ' + ${pinjam.keperluan}">
+                            Keperluan: Praktikum Fotografi
+                        </p>
+                    </div>
+                </div>
+
+                <div class="rental-item-right">
+                        <span class="status-pill"
+                              th:classappend="${pinjam.status == 'APPROVED'} ? 'pill-available' : (${pinjam.status == 'DENIED'} ? 'pill-borrowed' : (${pinjam.status == 'RETURNED'} ? 'pill-returned' : 'pill-pending'))"
+                              th:text="${pinjam.status}">
+                            PENDING
+                        </span>
+
+                    <small class="status-hint" th:if="${pinjam.status == 'PENDING'}">Menunggu konfirmasi Admin</small>
+                    <small class="status-hint text-green" th:if="${pinjam.status == 'APPROVED'}">Silakan tap kartu RFID di loker</small>
+                    <small class="status-hint text-red" th:if="${pinjam.status == 'DENIED'}">Pengajuan ditolak Admin</small>
+                    <small class="status-hint" th:if="${pinjam.status == 'RETURNED'}">Alat sudah dikembalikan</small>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="/smart-locker.js"></script>
+</body>
+</html>
